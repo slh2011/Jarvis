@@ -1,0 +1,15 @@
+.next
+node_modules
+.venv
+__pycache__
+*.pyc
+.env
+.env.local
+dist
+build
+.DS_Store
+backend/.pytest_cache
+backend/.mypy_cache
+backend/javis.db
+frontend/.next
+frontend/node_modules

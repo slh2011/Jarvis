@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: javis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: javis
+      POSTGRES_USER: javis
+      POSTGRES_PASSWORD: javis
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: javis-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://javis:javis@postgres:5432/javis
+      CORS_ORIGINS: '["http://localhost:3000"]'
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: javis-frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  postgres_data:
